@@ -1,0 +1,39 @@
+name: Secure Headers
+description: Fail the workflow when a site's security headers grade drops below a minimum.
+author: Arsenic Acid
+branding:
+  icon: shield
+  color: gray-dark
+inputs:
+  url:
+    description: Site to scan, e.g. https://example.com
+    required: true
+  min-grade:
+    description: Lowest acceptable grade (A+, A, B, C, D, F)
+    required: false
+    default: B
+outputs:
+  grade:
+    description: The grade the site received
+    value: ${{ steps.scan.outputs.grade }}
+runs:
+  using: composite
+  steps:
+    - id: scan
+      shell: bash
+      env:
+        URL: ${{ inputs.url }}
+        MIN: ${{ inputs.min-grade }}
+      run: |
+        set -euo pipefail
+        body=$(curl -fsS --get --data-urlencode "url=$URL" https://secure.emanuele.app/api/scan) || { echo "::error::Scan request failed"; exit 1; }
+        grade=$(jq -r '.grade' <<<"$body")
+        score=$(jq -r '.score' <<<"$body")
+        echo "grade=$grade" >> "$GITHUB_OUTPUT"
+        jq -r '.checks[] | select(.status == "fail" or .status == "warn") | "::warning title=\(.title)::\(.message)"' <<<"$body"
+        rank() { case "$1" in "A+") echo 6;; A) echo 5;; B) echo 4;; C) echo 3;; D) echo 2;; *) echo 1;; esac; }
+        echo "Security headers: $grade ($score/100) for $URL"
+        if [ "$(rank "$grade")" -lt "$(rank "$MIN")" ]; then
+          echo "::error::Grade $grade is below the minimum $MIN. Fixes: https://secure.emanuele.app/?url=$(jq -rn --arg u "$URL" '$u|@uri')"
+          exit 1
+        fi
