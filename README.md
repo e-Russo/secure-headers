@@ -1,5 +1,5 @@
-<a href="https://secure.emanuele.app"><img alt="secure-headers" src="https://header.emanuele.app/header.svg?title=Secure%7CHeaders&left=SECURE-HEADERS&center=HEADER%20SCANNER&tag=Fewer%20holes%2C%20it%20seems.&footer_left=OWASP%20%2F%20DEVSECOPS&footer_right=(01)%20SCAN%20%20%20(02)%20FIX%20%20%20(03)%20CI#gh-dark-mode-only" width="100%"></a>
-<a href="https://secure.emanuele.app"><img alt="secure-headers" src="https://header.emanuele.app/header.svg?title=Secure%7CHeaders&left=SECURE-HEADERS&center=HEADER%20SCANNER&tag=Fewer%20holes%2C%20it%20seems.&footer_left=OWASP%20%2F%20DEVSECOPS&footer_right=(01)%20SCAN%20%20%20(02)%20FIX%20%20%20(03)%20CI&theme=light#gh-light-mode-only" width="100%"></a>
+<a href="https://secure.emanuele.app/#gh-dark-mode-only"><img alt="secure-headers" src="https://header.emanuele.app/header.svg?title=Secure%7CHeaders&left=SECURE-HEADERS&center=HEADER%20SCANNER&tag=Fewer%20holes%2C%20it%20seems.&footer_left=OWASP%20%2F%20DEVSECOPS&footer_right=(01)%20SCAN%20%20%20(02)%20FIX%20%20%20(03)%20CI#gh-dark-mode-only" width="100%"></a>
+<a href="https://secure.emanuele.app/#gh-light-mode-only"><img alt="secure-headers" src="https://header.emanuele.app/header.svg?title=Secure%7CHeaders&left=SECURE-HEADERS&center=HEADER%20SCANNER&tag=Fewer%20holes%2C%20it%20seems.&footer_left=OWASP%20%2F%20DEVSECOPS&footer_right=(01)%20SCAN%20%20%20(02)%20FIX%20%20%20(03)%20CI&theme=light#gh-light-mode-only" width="100%"></a>
 
 <br>
 
