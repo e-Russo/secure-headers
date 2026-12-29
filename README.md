@@ -1,5 +1,5 @@
-<a href="https://secure.emanuele.app/#gh-dark-mode-only"><img alt="secure-headers" src="https://header.emanuele.app/header.svg?title=Secure%7CHeaders&left=SECURE-HEADERS&center=HEADER%20SCANNER&tag=Fewer%20holes%2C%20it%20seems.&footer_left=OWASP%20%2F%20DEVSECOPS&footer_right=(01)%20SCAN%20%20%20(02)%20FIX%20%20%20(03)%20CI%20%20%20(04)%20BADGE%20%20%20(05)%20LIMITS%20%20%20(06)%20SELF-HOST#gh-dark-mode-only" width="100%"></a>
-<a href="https://secure.emanuele.app/#gh-light-mode-only"><img alt="secure-headers" src="https://header.emanuele.app/header.svg?title=Secure%7CHeaders&left=SECURE-HEADERS&center=HEADER%20SCANNER&tag=Fewer%20holes%2C%20it%20seems.&footer_left=OWASP%20%2F%20DEVSECOPS&footer_right=(01)%20SCAN%20%20%20(02)%20FIX%20%20%20(03)%20CI%20%20%20(04)%20BADGE%20%20%20(05)%20LIMITS%20%20%20(06)%20SELF-HOST&theme=light#gh-light-mode-only" width="100%"></a>
+<a href="https://secure.emanuele.app/#gh-dark-mode-only"><img alt="secure-headers" src="https://header.emanuele.app/header.svg?title=Secure%7CHeaders&left=SECURE-HEADERS&center=HEADER%20SCANNER&tag=Fewer%20holes%2C%20it%20seems.&footer_left=OWASP%20%2F%20DEVSECOPS&footer_right=(01)%20SCAN%20%20%20(02)%20FIX%20%20%20(03)%20CI%20%20%20(04)%20BADGE%20%20%20(05)%20LIMITS%20%20%20(06)%20PRIVACY%20%20%20(07)%20SELF-HOST#gh-dark-mode-only" width="100%"></a>
+<a href="https://secure.emanuele.app/#gh-light-mode-only"><img alt="secure-headers" src="https://header.emanuele.app/header.svg?title=Secure%7CHeaders&left=SECURE-HEADERS&center=HEADER%20SCANNER&tag=Fewer%20holes%2C%20it%20seems.&footer_left=OWASP%20%2F%20DEVSECOPS&footer_right=(01)%20SCAN%20%20%20(02)%20FIX%20%20%20(03)%20CI%20%20%20(04)%20BADGE%20%20%20(05)%20LIMITS%20%20%20(06)%20PRIVACY%20%20%20(07)%20SELF-HOST&theme=light#gh-light-mode-only" width="100%"></a>
 
 <br>
 
@@ -56,7 +56,25 @@ Results are cached for 10 minutes (badges for an hour) and scans are rate limite
 
 <br>
 
-### <samp>(06) — SELF-HOST</samp>
+### <samp>(06) — PRIVACY</samp>
+
+<sub>WHAT IS SENT</sub><br>
+Only the URL you ask to scan. The web page, the badge and the GitHub Action all call the same API at `secure.emanuele.app`.
+
+<sub>WHAT IS KEPT</sub><br>
+The scan result (grade, checks and the scanned site's response headers) is cached for 10 minutes, badges for an hour, keyed by the scanned URL. Page bodies are never read or stored. No accounts, cookies, analytics or tracking.
+
+<sub>WHAT THE PLATFORM SEES</sub><br>
+The service runs on Cloudflare Workers: your IP address is used for per-IP rate limiting and may appear in Cloudflare's standard request logs, which this project does not export or keep. In the GitHub Action that IP belongs to the GitHub runner.
+
+<sub>THE SCANNED SITE</sub><br>
+Receives a normal GET request from Cloudflare's network whose user agent identifies it as `secure-headers/1.0`. Scan only sites you own or are allowed to test.
+
+Questions or removal requests: [open an issue](https://github.com/e-Russo/secure-headers/issues).
+
+<br>
+
+### <samp>(07) — SELF-HOST</samp>
 
 ```sh
 npm install
