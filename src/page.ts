@@ -1,6 +1,7 @@
 // Playground: scan form, results and per-stack fixes. Scanned header values are attacker-controlled, so the
 // script renders every value with textContent only; the inline script runs under a per-request CSP nonce.
 
+import { bar, footer, hero } from "./chrome.ts";
 import { FAVICON_LINK, STYLE } from "./theme.ts";
 
 export function playground(origin: string, nonce: string, year: number): string {
@@ -50,8 +51,8 @@ ${FAVICON_LINK}
 </head>
 <body>
 <main>
-  <header class="bar"><span>SECURE-HEADERS</span><span>HEADER SCANNER</span><span>${year}</span></header>
-  <div class="hero"><h1>Secure<br>headers<i>.</i></h1><div class="grid" aria-hidden="true"></div></div>
+  ${bar("SECURE-HEADERS", "HEADER SCANNER", year)}
+  ${hero("Secure<br>headers")}
 
   <section>
     <h2>(01) — SCAN</h2>
@@ -84,7 +85,7 @@ ${FAVICON_LINK}
     </section>
   </div>
 </main>
-<footer><span>© ${year} Arsenic Acid · MIT License</span><a href="https://github.com/e-Russo/secure-headers">SOURCE ON GITHUB</a></footer>
+${footer(year, { label: "SOURCE ON GITHUB", href: "https://github.com/e-Russo/secure-headers" })}
 <script nonce="${nonce}">
   const origin = ${JSON.stringify(origin)};
   const $ = (id) => document.getElementById(id);
