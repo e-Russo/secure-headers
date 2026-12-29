@@ -1,0 +1,38 @@
+name: Self-test
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [action.yml, .github/workflows/selftest.yml]
+
+jobs:
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Passes on a hardened site
+        id: good
+        uses: ./
+        with:
+          url: https://secure.emanuele.app
+          min-grade: A
+
+      - name: Fails on a bare site
+        id: bad
+        continue-on-error: true
+        uses: ./
+        with:
+          url: https://example.com
+          min-grade: B
+
+      - name: Check outcomes
+        env:
+          GOOD: ${{ steps.good.outputs.grade }}
+          BAD: ${{ steps.bad.outputs.grade }}
+          BAD_OUTCOME: ${{ steps.bad.outcome }}
+        run: |
+          echo "good=$GOOD bad=$BAD bad_outcome=$BAD_OUTCOME"
+          [[ "$GOOD" == A* ]] || { echo "::error::expected an A grade, got $GOOD"; exit 1; }
+          [ "$BAD_OUTCOME" = failure ] || { echo "::error::expected the bare site to fail"; exit 1; }
+          [ -n "$BAD" ] || { echo "::error::grade output missing on failure"; exit 1; }
