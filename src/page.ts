@@ -1,7 +1,7 @@
 // Playground: scan form, results and per-stack fixes. Scanned header values are attacker-controlled, so the
 // script renders every value with textContent only; the inline script runs under a per-request CSP nonce.
 
-import { bar, footer, hero } from "./chrome.ts";
+import { BACK_TO_INDEX, bar, footer, hero } from "./chrome.ts";
 import { FAVICON_LINK, STYLE } from "./theme.ts";
 
 export function playground(origin: string, nonce: string, year: number): string {
@@ -51,7 +51,7 @@ ${FAVICON_LINK}
 </head>
 <body>
 <main>
-  ${bar("SECURE-HEADERS", "HEADER SCANNER", year)}
+  ${bar("SECURE-HEADERS", "HEADER SCANNER", BACK_TO_INDEX)}
   ${hero("Secure<br>headers")}
 
   <section>

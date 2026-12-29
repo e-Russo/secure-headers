@@ -11,6 +11,7 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; }
 a { color: inherit; text-decoration: none; }
 .bar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; font-size: 11px; letter-spacing: .14em; color: var(--muted); padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .bar :nth-child(2) { text-align: center; } .bar :nth-child(3) { text-align: right; }
+.bar a:hover { color: var(--fg); }
 .hero { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 32px; margin: clamp(40px, 7vw, 88px) 0 clamp(40px, 6vw, 72px); }
 h1 { font-weight: 300; font-size: clamp(52px, 8.5vw, 112px); line-height: .88; letter-spacing: -.05em; }
 h1 i { font-style: normal; color: var(--muted); }
@@ -27,8 +28,10 @@ footer a:hover { color: var(--fg); }
 @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } .grid { display: none; } .bar :nth-child(2) { display: none; } .bar { grid-template-columns: 1fr 1fr; } }
 `;
 
-export const bar = (left: string, center: string, year: number) =>
-  `<header class="bar"><span>${left}</span><span>${center}</span><span>${year}</span></header>`;
+export const bar = (left: string, center: string, right: string | number) =>
+  `<header class="bar"><span>${left}</span><span>${center}</span><span>${right}</span></header>`;
+
+export const BACK_TO_INDEX = `<a href="https://emanuele.app">← BACK TO INDEX</a>`;
 
 export const hero = (titleHtml: string) => `<div class="hero"><h1>${titleHtml}<i>.</i></h1><div class="grid" aria-hidden="true"></div></div>`;
 

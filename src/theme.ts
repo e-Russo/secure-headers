@@ -1,6 +1,6 @@
 // Page styles and 404 for secure-headers, on top of the shared chrome.
 
-import { bar, CHROME_CSS, footer, hero } from "./chrome.ts";
+import { BACK_TO_INDEX, bar, CHROME_CSS, footer, hero } from "./chrome.ts";
 
 export const STYLE = `${CHROME_CSS}
 #out { margin-top: clamp(40px, 6vw, 72px); }
@@ -24,7 +24,7 @@ ${FAVICON_LINK}
 </head>
 <body>
 <main>
-  ${bar("SECURE-HEADERS", "NOT FOUND", year)}
+  ${bar("SECURE-HEADERS", "NOT FOUND", BACK_TO_INDEX)}
   ${hero("404")}
   <section><h2>THIS PAGE DOES NOT EXIST</h2><a class="back" href="/">← BACK TO THE SCANNER</a></section>
 </main>
