@@ -3,6 +3,10 @@
 
 <br>
 
+<p align="center"><a href="https://secure.emanuele.app"><img alt="Scanning a site, reading the grade and copying the fix" src="assets/demo.gif" width="100%"></a></p>
+
+<br>
+
 ### <samp>(01) — SCAN</samp>
 
 Check a site's security headers and get a grade from A+ to F, with a one-line reason for every check.<br>
