@@ -10,7 +10,7 @@ export function playground(origin: string, nonce: string, year: number): string 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>secure-headers</title>
+<title>Secure Headers</title>
 <meta name="description" content="Check a site's security headers and get copy-paste fixes for Nginx, Next.js, Laravel and Cloudflare.">
 ${FAVICON_LINK}
 <style>${STYLE}

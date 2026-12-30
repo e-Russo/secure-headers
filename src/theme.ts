@@ -18,7 +18,7 @@ export function notFound(year: number): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>404 · secure-headers</title>
+<title>404 · Secure Headers</title>
 ${FAVICON_LINK}
 <style>${STYLE}</style>
 </head>
